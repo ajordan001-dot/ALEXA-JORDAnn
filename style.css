@@ -168,8 +168,10 @@ function actualizarCarrito() {
 function agregarProducto() {
 
     const producto = document.createElement("li");
+    
 
     producto.textContent = "Figura de Harry Potter - $1,500";
+
     producto.classList.add(
         "list-group-item",
         "list-group-item-success"
@@ -226,3 +228,96 @@ seleccionar.addEventListener("click", agregarProducto);
 retirar.addEventListener("click", retirarProducto);
 
 
+// ============ GALERÍA INTERACTIVA ============
+
+// Seleccionamos los elementos de la galería.
+const urlImagen = document.getElementById("urlImagen");
+const agregarImagen = document.getElementById("agregarImagen");
+const galeria = document.getElementById("contenedorGaleria");
+
+agregarImagen.addEventListener("click", function() {
+
+    const url = urlImagen.value.trim();
+
+    // Verificamos que se haya escrito una URL válida.
+    if (url === "" || !urlImagen.checkValidity() ||
+        !/^https?:\/\//i.test(url)) {
+
+        alert("Escribe una dirección web válida para la imagen.");
+        return;
+    }
+
+    // Creamos una columna y una imagen.
+    const columna = document.createElement("div");
+    columna.classList.add("col-md-4");
+
+    const imagen = document.createElement("img");
+
+    imagen.src = url;
+    imagen.alt = "Imagen agregada a la galería";
+    imagen.classList.add("imagen-galeria");
+
+    // Si la imagen no carga, eliminamos su espacio.
+    imagen.onerror = function() {
+        columna.remove();
+        alert("No se pudo cargar la imagen.");
+    };
+
+    columna.appendChild(imagen);
+    galeria.appendChild(columna);
+
+    // Limpiamos el campo.
+    urlImagen.value = "";
+});
+
+
+// ============ LISTA INTERACTIVA DE PENDIENTES ============
+
+// Seleccionamos los elementos de la lista.
+const nuevaTarea = document.getElementById("nuevaTarea");
+const agregarTarea = document.getElementById("agregarTarea");
+const eliminarTarea = document.getElementById("eliminarTarea");
+const listaTareas = document.getElementById("listaTareas");
+
+
+// Agregar una tarea.
+agregarTarea.addEventListener("click", function() {
+
+    const texto = nuevaTarea.value.trim();
+
+    if (texto === "") {
+        alert("Escribe una tarea antes de agregarla.");
+        return;
+    }
+
+    const tarea = document.createElement("li");
+
+    tarea.textContent = texto;
+
+    tarea.classList.add("list-group-item");
+
+    listaTareas.appendChild(tarea);
+
+    nuevaTarea.value = "";
+});
+
+
+// Eliminar la última tarea.
+eliminarTarea.addEventListener("click", function() {
+
+    const ultimaTarea = listaTareas.lastElementChild;
+
+    if (ultimaTarea) {
+        listaTareas.removeChild(ultimaTarea);
+    } else {
+        alert("No hay tareas para eliminar.");
+    }
+});
+
+
+// Actualizamos el carrito al cargar la página.
+actualizarCarrito();
+    
+
+
+       
